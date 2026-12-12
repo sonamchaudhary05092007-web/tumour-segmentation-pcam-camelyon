@@ -1,0 +1,7 @@
+.ipynb_checkpoints/
+__pycache__/
+*.tif
+slides/
+masks/
+unet_coloraug_best.pt
+unet_resnet18_pcam_best.pt

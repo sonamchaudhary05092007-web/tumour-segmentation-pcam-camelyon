@@ -10,8 +10,9 @@ Deep Learning & ML course project (PatchCamelyon + CAMELYON16). Free Kaggle GPU,
 | `stage1_pcam_resnet18.ipynb` | **Stage 1:** fine-tunes an ImageNet ResNet18 to classify 96x96 PCam patches as tumour/healthy |
 | `project9_stage2a_unet_stain_training.ipynb` | **Stage 2A:** U-Net (ResNet18 encoder, Dice+BCE) for tumour segmentation, plus the stain-shift ablation |
 | `project9_stage2b_slide_heatmap.ipynb` | **Stage 2B:** whole-slide pipeline on 3 CAMELYON16 slides, heatmap and FROC-style analysis |
-| `figures/` | training curves, predictions, ablation, heatmaps |
-| weights | `resnet18_pcam_best.pt`, `unet_resnet18_pcam_best.pt`, `unet_coloraug_best.pt` |
+| `figures/` | training curves, predictions, ablation, heatmaps, FROC curve |
+| `requirements.txt` | Python package dependencies across all 3 stages |
+| weights | `resnet18_pcam_best.pt` (Stage 1, in repo root); `unet_coloraug_best.pt` (Stage 2 final colour-augmented U-Net, available under [Releases](https://github.com/sonamchaudhary05092007-web/tumour-segmentation-pcam-camelyon/releases)) |
 
 ## Results
 
@@ -48,15 +49,27 @@ Macenko made performance independent of the shift but lowered accuracy on clean 
 - PCam is derived from CAMELYON16, so the slides used for the heatmaps may overlap with the data the model saw. Treat slide-level numbers as optimistic.
 - The segmentation train/val/test split comes from one PCam pool, so patches from the same slide can appear in more than one split.
 - Stain shifts are simulated, not real scanner differences.
+- The Week 2 robustness study focused on stain normalization (Macenko vs. colour-augmentation training) on a ResNet18 U-Net rather than adding attention gates (`Attention U-Net`).
 
 ## How to run
-1. Kaggle: new notebook, GPU on, Internet on, add the dataset *Metastatic Tissue Classification - PatchCamelyon* (andrewmvd).
-2. Run `stage1...` and `stage2a...` top to bottom (seeds fixed to 42, mixed precision, best checkpoint saved).
-3. Upload `unet_coloraug_best.pt` as a Kaggle dataset, then run `stage2b...` (downloads about 4 GB of slides, CPU only, about 3 minutes for the heatmaps).
+1. Install dependencies locally (`pip install -r requirements.txt`, plus `apt-get install -y openslide-tools` on Linux) or run on Kaggle (GPU on, Internet on, add the dataset *Metastatic Tissue Classification - PatchCamelyon* by `andrewmvd`).
+2. Run `stage1_pcam_resnet18.ipynb` and `project9_stage2a_unet_stain_training.ipynb` top to bottom (seeds fixed to 42, mixed precision `torch.cuda.amp`, best checkpoints saved).
+3. Attach `unet_coloraug_best.pt` (from [Releases](https://github.com/sonamchaudhary05092007-web/tumour-segmentation-pcam-camelyon/releases)) as a Kaggle dataset, then run `project9_stage2b_slide_heatmap.ipynb` (downloads about 4 GB of CAMELYON16 slides, CPU only, about 3 minutes for the heatmaps).
 
 ## Links
-- Kaggle notebooks: [ADD LINKS]
-- Demo video (2-3 min): [ADD LINK]
+- Stage 1 Kaggle notebook: https://www.kaggle.com/code/sonamchaudhary1001/tumor-classification
+- Stage 2A Kaggle notebook: https://www.kaggle.com/code/sonamchaudhary1001/training
+- Trained weights (Stage 2): [GitHub Releases](https://github.com/sonamchaudhary05092007-web/tumour-segmentation-pcam-camelyon/releases)
+- Demo video (2–3 min): [ADD LINK]
+
+## Key Figures
+![Stage 1 Training Loss](figures/loss_curve.png)
+
+![Stage 2A Stain-Shift Ablation](figures/stain_ablation_final.png)
+
+![Stage 2B Slide Heatmaps](figures/slide_heatmaps.png)
+
+![Stage 2B FROC-Style Curve](figures/froc_curve.png)
 
 ## Data and references
 - PatchCamelyon: https://github.com/basveeling/pcam

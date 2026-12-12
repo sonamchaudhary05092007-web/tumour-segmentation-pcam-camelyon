@@ -1,0 +1,19 @@
+# Core deep learning & segmentation
+torch
+torchvision
+segmentation-models-pytorch
+torchstain
+
+# Whole-slide image reading & HDF5 patch loading
+# Note: on Linux/Kaggle, also install system libraries: apt-get install -y openslide-tools
+openslide-python
+tifffile
+h5py
+
+# Scientific computing, metrics & visualization
+numpy
+scikit-image
+scikit-learn
+scipy
+matplotlib
+awscli
