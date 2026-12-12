@@ -60,7 +60,6 @@ Macenko made performance independent of the shift but lowered accuracy on clean 
 - Stage 1 Kaggle notebook: https://www.kaggle.com/code/sonamchaudhary1001/tumor-classification
 - Stage 2A Kaggle notebook: https://www.kaggle.com/code/sonamchaudhary1001/training
 - Trained weights (Stage 2): [GitHub Releases](https://github.com/sonamchaudhary05092007-web/tumour-segmentation-pcam-camelyon/releases)
-- Demo video (2–3 min): [ADD LINK]
 
 ## Key Figures
 ![Stage 1 Training Loss](figures/loss_curve.png)
